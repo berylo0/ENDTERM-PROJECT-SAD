@@ -1,0 +1,396 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "Create `config/config.php` with `define()` constants: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_URL`, `APP_NAME`.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628796838
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628803871
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628818572
+      }
+    ],
+    "Create empty stub directories: `app/Controllers/`, `app/Models/`, `app/Views/layouts/`, `app/Views/auth/`, `app/Views/errors/`, `app/Core/`, `public/css/`, `public/js/`, `database/`.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797083
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628823838
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628882465
+      }
+    ],
+    "Create `public/css/app.css` (empty stub).": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797185
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628887680
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628906965
+      }
+    ],
+    "Create `public/js/pos.js` (empty stub).": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797309
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628912716
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628930004
+      }
+    ],
+    "Create `public/.htaccess`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797385
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628935236
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628947406
+      }
+    ],
+    "Create `public/index.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797467
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628952810
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628967898
+      }
+    ],
+    "Create `app/Core/Database.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797543
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628973342
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628993038
+      }
+    ],
+    "Create `app/Core/Controller.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797671
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628998385
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629016357
+      }
+    ],
+    "Create `app/Core/Router.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797737
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629021836
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629205077
+      }
+    ],
+    "Create `app/Views/errors/404.php` — simple \"Page Not Found\" message using `$content` pattern compatible with layout, or standalone HTML.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797804
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629212182
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629241364
+      }
+    ],
+    "Create `app/Views/errors/403.php` — simple \"Access Denied\" message.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797874
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629248634
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629267451
+      }
+    ],
+    "Create `app/Views/layouts/main.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628797941
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629273050
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629307607
+      }
+    ],
+    "Create `app/Views/layouts/auth.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798004
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629313492
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629340096
+      }
+    ],
+    "Create `app/Models/UserModel.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798079
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629345919
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629435875
+      }
+    ],
+    "Create `app/Controllers/AuthController.php` extending `App\\Core\\Controller`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798144
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629441705
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629492831
+      }
+    ],
+    "Create `app/Views/auth/login.php`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798211
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629501135
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629865114
+      }
+    ],
+    "Create `database/schema.sql`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798285
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629871899
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629904934
+      }
+    ],
+    "Create `database/seed.sql`:": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798348
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795629910466
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630026670
+      }
+    ],
+    "Verify `public/.htaccess` rewrite works (visiting `/login` loads the login form, not a directory listing).": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798413
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630032327
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630058519
+      }
+    ],
+    "Confirm login with each seeded user reaches the correct role home page.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798475
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630064584
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630081573
+      }
+    ],
+    "Confirm logout destroys the session and redirects to `/login`.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798540
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630087281
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630100510
+      }
+    ],
+    "Confirm visiting `/products` while logged out redirects to `/login`.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798605
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630106392
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630427976
+      }
+    ],
+    "Confirm visiting `/users` as `store_personnel` renders the 403 page.": [
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795628798669
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630434119
+      },
+      {
+        "executionId": "a7357758-9ed4-47dd-9c74-e37b117af059",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795630455855
+      }
+    ]
+  }
+}

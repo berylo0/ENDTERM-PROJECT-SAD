@@ -1,0 +1,188 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Case A: dispatch('/ENDTERM_PROJECT_SAD/public/login', 'GET') with SCRIPT_NAME='/ENDTERM_PROJECT_SAD/public/index.php' → segments=['ENDTERM_PROJECT_SAD','public','login'], segment[0]='ENDTERM_PROJECT_SAD' resolved to App\\Controllers\\EndtermProjectSadController (does not exist) → notFound() → HTTP 404. Case B: dispatch('/login', 'GET') → segments=['login'], resolved to App\\Controllers\\LoginController (does not exist) → notFound() → HTTP 404. Both cases failed as expected, confirming bugs A and B exist.",
+      "lastRunTimestamp": 1795631596717
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467005
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631477031
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631610092
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467111
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631613126
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631693465
+      }
+    ],
+    "3.1 Auto-derive BASE_URL in `public/index.php`": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467154
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631699961
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631771973
+      }
+    ],
+    "3.2 Update `config/config.php` to remove / guard the hardcoded APP_URL": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467191
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631775051
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631798744
+      }
+    ],
+    "3.3 Add base-path stripping and route alias table to `app/Core/Router.php`": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467237
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631801846
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631836348
+      }
+    ],
+    "3.4 Fix `.htaccess` — add RewriteBase for XAMPP subfolder": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467334
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631839690
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631856987
+      }
+    ],
+    "3.5 Replace APP_URL with BASE_URL in all views, layouts, and controllers": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467371
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631860122
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632199358
+      }
+    ],
+    "3.6 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467411
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632203347
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632234146
+      }
+    ],
+    "3.7 Verify preservation tests still pass": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467448
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632237369
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632256873
+      }
+    ],
+    "4. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795631467486
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632260062
+      },
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632344347
+      }
+    ],
+    "3. Fix subfolder routing — base path, aliases, BASE_URL, .htaccess, views": [
+      {
+        "executionId": "8decfd88-c61a-49ca-88af-b17508c71632",
+        "chatSessionId": "sess_19c70166-bbc6-4dea-9c64-cdb33e2c7952",
+        "timestamp": 1795632256942
+      }
+    ]
+  }
+}

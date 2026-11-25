@@ -1,0 +1,15 @@
+﻿# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# XAMPP / PHP env files
+*.env
+config/local.php
+
+# Composer (not used yet)
+vendor/
+composer.lock
+
+# PHP error logs
+*.log
