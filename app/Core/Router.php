@@ -23,10 +23,12 @@ class Router
      * Checked before the generic de-pluralization rule.
      */
     private const SINGULARS = [
-        'sales'    => 'sale',
-        'products' => 'product',
-        'receipts' => 'receipt',
-        'stocks'   => 'stock',
+        'sales'     => 'sale',
+        'products'  => 'product',
+        'receipts'  => 'receipt',
+        'stocks'    => 'stock',
+        'inventory' => 'inventory',
+        'dashboard' => 'home',
     ];
 
     /**
@@ -71,8 +73,8 @@ class Router
 
         // Special case: bare "/" (or empty controller) -> default landing page.
         if ($controllerName === '' || $controllerName === 'index.php' || $controllerName === 'index') {
-            $controllerName = 'auth';
-            $actionName     = 'login';
+            $controllerName = 'home';
+            $actionName     = 'index';
         }
 
         if ($actionName === '') {

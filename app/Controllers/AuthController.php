@@ -21,12 +21,8 @@ class AuthController extends Controller
      */
     private function roleHome(string $role): string
     {
-        return match ($role) {
-            'store_personnel' => '/sales/pos',
-            'manager'         => '/products',
-            'owner'           => '/products',
-            default           => '/login',
-        };
+        // All roles now go to unified dashboard
+        return '/dashboard';
     }
 
     /**

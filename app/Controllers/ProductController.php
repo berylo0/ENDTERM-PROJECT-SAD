@@ -14,6 +14,7 @@ class ProductController extends Controller
     public function index(): void
     {
         $this->requireRole(['manager', 'owner']);
-        $this->render('products/index', [], 'main');
+        // Redirect to inventory page as it's the main product management interface
+        $this->redirect('/inventory');
     }
 }

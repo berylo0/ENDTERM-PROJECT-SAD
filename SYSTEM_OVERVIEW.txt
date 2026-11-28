@@ -1,0 +1,459 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    INVENTORY MANAGEMENT SYSTEM OVERVIEW                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│                            USER INTERFACE                                 │
+│                                                                           │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │  NAVIGATION BAR                                                  │    │
+│  │  [App Logo]  [Sales] [Inventory] [Products]     [User] [Logout] │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                                                                           │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │  INVENTORY PAGE HEADER                                           │    │
+│  │                                                                   │    │
+│  │  Inventory Management            [+ Add Product] ← Button       │    │
+│  │  Manage your products and stock levels                           │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                                                                           │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │  CATEGORY FILTER TABS                                            │    │
+│  │                                                                   │    │
+│  │  [All] [Engine Oil] [Coolant] [Gear Oil] [Accessories]...       │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+│                                                                           │
+│  ┌─────────────────────────────────────────────────────────────────┐    │
+│  │  PRODUCT CARDS GRID                                              │    │
+│  │                                                                   │    │
+│  │  ┌───────────┐  ┌───────────┐  ┌───────────┐  ┌───────────┐    │    │
+│  │  │ ENGINE OIL│  │ COOLANT   │  │ TIRE      │  │ ACCESSORY │    │    │
+│  │  │           │  │           │  │           │  │           │    │    │
+│  │  │ Motul Oil │  │ Green Mix │  │ Metzeler  │  │ Phone Hld │    │    │
+│  │  │           │  │           │  │           │  │           │    │    │
+│  │  │  ₱650.00  │  │  ₱180.00  │  │ ₱2,800.00 │  │  ₱220.00  │    │    │
+│  │  │           │  │           │  │           │  │           │    │    │
+│  │  │ Stock: 45 │  │ Stock: 30 │  │ Stock: 12 │  │ Stock: 50 │    │    │
+│  │  │           │  │           │  │           │  │           │    │    │
+│  │  │ [Update]  │  │ [Update]  │  │ [Update]  │  │ [Update]  │    │    │
+│  │  │ [Delete]  │  │ [Delete]  │  │ [Delete]  │  │ [Delete]  │    │    │
+│  │  └───────────┘  └───────────┘  └───────────┘  └───────────┘    │    │
+│  │                                                                   │    │
+│  │  ... more cards ...                                              │    │
+│  └─────────────────────────────────────────────────────────────────┘    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│                           MODAL DIALOGS                                   │
+│                                                                           │
+│  ADD PRODUCT MODAL:                UPDATE STOCK MODAL:                   │
+│  ┌─────────────────────┐           ┌─────────────────────┐              │
+│  │ Add New Product     │           │ Update Stock        │              │
+│  │                     │           │                     │              │
+│  │ Name: [_________]   │           │ Product: Motul Oil  │              │
+│  │                     │           │                     │              │
+│  │ Category: [▼____]   │           │ Current: 45 units   │              │
+│  │                     │           │                     │              │
+│  │ Price: [_________]  │           │ New Qty: [____]     │              │
+│  │                     │           │                     │              │
+│  │ Stock: [_________]  │           │ [Cancel] [Update]   │              │
+│  │                     │           └─────────────────────┘              │
+│  │ Description:        │                                                 │
+│  │ [____________]      │                                                 │
+│  │                     │                                                 │
+│  │ [Cancel] [Add]      │                                                 │
+│  └─────────────────────┘                                                 │
+└──────────────────────────────────────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           SYSTEM ARCHITECTURE                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────┐
+│   BROWSER   │
+│             │
+│ - View HTML │
+│ - Run JS    │
+│ - Apply CSS │
+└──────┬──────┘
+       │
+       │ HTTP Request: GET /inventory
+       │
+       ▼
+┌──────────────┐
+│   ROUTER     │  (app/Core/Router.php)
+│              │
+│ - Parse URL  │
+│ - Map route  │
+└──────┬───────┘
+       │
+       │ Route to: InventoryController->index()
+       │
+       ▼
+┌────────────────────────┐
+│ INVENTORY CONTROLLER   │  (app/Controllers/InventoryController.php)
+│                        │
+│ Methods:               │
+│ - index()              │  ← Display all products
+│ - add()                │  ← Add new product
+│ - updateStock()        │  ← Update quantity
+│ - delete()             │  ← Remove product
+│                        │
+│ Security:              │
+│ - requireRole()        │  ← Check permissions
+│ - csrf_verify()        │  ← Prevent CSRF
+└───────┬────────────────┘
+        │
+        │ Call: ProductModel->getAllWithInventory()
+        │
+        ▼
+┌────────────────────────┐
+│   PRODUCT MODEL        │  (app/Models/ProductModel.php)
+│                        │
+│ Methods:               │
+│ - getAllWithInventory()│  ← Fetch products + stock
+│ - create()             │  ← Insert product
+│ - updateStock()        │  ← Update quantity
+│ - delete()             │  ← Soft delete
+│ - getByCategory()      │  ← Filter by category
+└───────┬────────────────┘
+        │
+        │ SQL Query with JOIN
+        │
+        ▼
+┌────────────────────────┐
+│      DATABASE          │  (MySQL: endterm_pos)
+│                        │
+│ Tables:                │
+│ ┌──────────────┐       │
+│ │  products    │       │
+│ │  - id        │       │
+│ │  - name      │       │
+│ │  - category  │◄──┐   │
+│ │  - price     │   │   │
+│ │  - is_active │   │   │
+│ └──────────────┘   │   │
+│                    │   │
+│ ┌──────────────┐   │   │
+│ │  inventory   │   │   │
+│ │  - product_id├───┘   │
+│ │  - quantity  │       │
+│ │  - reorder   │       │
+│ └──────────────┘       │
+└────────┬───────────────┘
+         │
+         │ Return: Array of products with stock
+         │
+         ▼
+┌────────────────────────┐
+│   CONTROLLER           │
+│                        │
+│ Prepare data for view  │
+└───────┬────────────────┘
+        │
+        │ Pass: $products, $categories, $selectedCategory
+        │
+        ▼
+┌────────────────────────┐
+│       VIEW             │  (app/Views/inventory/index.php)
+│                        │
+│ - Loop through prods   │
+│ - Display cards        │
+│ - Show modals          │
+│ - Include JS/CSS       │
+└───────┬────────────────┘
+        │
+        │ Wrapped in layout
+        │
+        ▼
+┌────────────────────────┐
+│      LAYOUT            │  (app/Views/layouts/main.php)
+│                        │
+│ - Add navbar           │
+│ - Load Bootstrap       │
+│ - Load app.css         │
+│ - Inject content       │
+└───────┬────────────────┘
+        │
+        │ HTML Response
+        │
+        ▼
+┌────────────────────────┐
+│      BROWSER           │
+│                        │
+│ - Render HTML          │
+│ - Load CSS (app.css)   │
+│ - Load JS (inventory.js)│
+│ - User interacts       │
+└────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         DATA FLOW EXAMPLES                                 ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ EXAMPLE 1: VIEWING INVENTORY                                             │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ 1. User clicks "Inventory" in navbar                                     │
+│    → Browser sends: GET /inventory                                       │
+│                                                                          │
+│ 2. Router receives request                                               │
+│    → Parses: controller=inventory, action=index                          │
+│    → Creates: new InventoryController()                                  │
+│    → Calls: index()                                                      │
+│                                                                          │
+│ 3. Controller checks permissions                                         │
+│    → requireRole(['store_personnel', 'manager', 'owner'])                │
+│    → User is logged in as manager ✓                                      │
+│                                                                          │
+│ 4. Controller gets category filter                                       │
+│    → $_GET['category'] = 'all' (default)                                 │
+│                                                                          │
+│ 5. Controller calls model                                                │
+│    → ProductModel->getAllWithInventory()                                 │
+│                                                                          │
+│ 6. Model queries database                                                │
+│    → SELECT p.*, i.quantity_on_hand FROM products p                      │
+│       LEFT JOIN inventory i ON p.id = i.product_id                       │
+│       WHERE p.is_active = 1                                              │
+│    → Returns: 25 products with stock data                                │
+│                                                                          │
+│ 7. Controller filters (if needed)                                        │
+│    → Category = 'all', so no filtering                                   │
+│    → Passes all 25 products to view                                      │
+│                                                                          │
+│ 8. View renders HTML                                                     │
+│    → Loops through 25 products                                           │
+│    → Creates 25 product cards                                            │
+│    → Wraps in main layout                                                │
+│                                                                          │
+│ 9. Browser displays page                                                 │
+│    → Shows grid of 25 product cards                                      │
+│    → Loads inventory.js                                                  │
+│    → User sees inventory!                                                │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ EXAMPLE 2: ADDING A PRODUCT                                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ 1. User clicks "Add Product" button                                      │
+│    → JavaScript: openAddProductModal()                                   │
+│    → Modal appears                                                       │
+│                                                                          │
+│ 2. User fills form                                                       │
+│    → Name: "New Brake Fluid"                                             │
+│    → Category: "maintenance"                                             │
+│    → Price: 150.00                                                       │
+│    → Stock: 30                                                           │
+│    → Description: "DOT 4 brake fluid"                                    │
+│                                                                          │
+│ 3. User clicks "Add Product"                                             │
+│    → Form submits: POST /inventory/add                                   │
+│    → Includes CSRF token                                                 │
+│                                                                          │
+│ 4. Router routes to controller                                           │
+│    → InventoryController->add()                                          │
+│                                                                          │
+│ 5. Controller validates                                                  │
+│    → Check user role (manager/owner only) ✓                              │
+│    → Verify CSRF token ✓                                                 │
+│    → Validate inputs:                                                    │
+│      • Name not empty ✓                                                  │
+│      • Category valid ✓                                                  │
+│      • Price > 0 ✓                                                       │
+│      • Stock >= 0 ✓                                                      │
+│                                                                          │
+│ 6. Controller creates product                                            │
+│    → ProductModel->create([...data])                                     │
+│                                                                          │
+│ 7. Model inserts to database                                             │
+│    → INSERT INTO products (name, category, price, description)           │
+│       VALUES ('New Brake Fluid', 'maintenance', 150.00, 'DOT 4...')     │
+│    → Returns: product ID = 26                                            │
+│                                                                          │
+│ 8. Controller creates inventory record                                   │
+│    → ProductModel->createInventory(26, 30)                               │
+│                                                                          │
+│ 9. Model inserts inventory                                               │
+│    → INSERT INTO inventory (product_id, quantity_on_hand)                │
+│       VALUES (26, 30)                                                    │
+│                                                                          │
+│ 10. Controller sets success message                                      │
+│    → $_SESSION['success'] = 'Product added successfully!'                │
+│    → redirect('/inventory')                                              │
+│                                                                          │
+│ 11. Browser redirects to inventory page                                  │
+│    → Page reloads                                                        │
+│    → Shows 26 products now                                               │
+│    → Green success alert appears                                         │
+│    → Alert auto-dismisses after 5 seconds                                │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ EXAMPLE 3: FILTERING BY CATEGORY                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ 1. User clicks "Tires" category tab                                      │
+│    → Link: /inventory?category=tires                                     │
+│                                                                          │
+│ 2. Browser sends: GET /inventory?category=tires                          │
+│                                                                          │
+│ 3. Controller gets all products                                          │
+│    → ProductModel->getAllWithInventory()                                 │
+│    → Returns: 25 products                                                │
+│                                                                          │
+│ 4. Controller filters                                                    │
+│    → $selectedCategory = 'tires'                                         │
+│    → array_filter($products, fn($p) => $p['category'] === 'tires')      │
+│    → Returns: 3 tire products                                            │
+│                                                                          │
+│ 5. View renders                                                          │
+│    → Shows only 3 product cards                                          │
+│    → "Tires" tab highlighted in blue                                     │
+│                                                                          │
+│ 6. User sees filtered results                                            │
+│    → Only tire products visible                                          │
+│    → Can click "All Products" to see everything again                    │
+│                                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           SECURITY LAYERS                                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+Layer 1: SESSION AUTHENTICATION
+┌────────────────────────────────────┐
+│ User must be logged in             │
+│ - Session check: $_SESSION['user_id']│
+│ - Redirect to /login if not        │
+└────────────────────────────────────┘
+
+Layer 2: ROLE-BASED ACCESS
+┌────────────────────────────────────┐
+│ requireRole() checks user role     │
+│ - View: All roles                  │
+│ - Add/Update: Manager, Owner       │
+│ - Delete: Owner only               │
+└────────────────────────────────────┘
+
+Layer 3: CSRF PROTECTION
+┌────────────────────────────────────┐
+│ Every form has CSRF token          │
+│ - Generated per session            │
+│ - Verified on submission           │
+│ - Prevents cross-site attacks      │
+└────────────────────────────────────┘
+
+Layer 4: INPUT VALIDATION
+┌────────────────────────────────────┐
+│ Server-side validation             │
+│ - Type checking                    │
+│ - Range validation                 │
+│ - Required field checks            │
+└────────────────────────────────────┘
+
+Layer 5: SQL INJECTION PREVENTION
+┌────────────────────────────────────┐
+│ Prepared statements                │
+│ - PDO with bound parameters        │
+│ - No string concatenation          │
+│ - Type hinting enforced            │
+└────────────────────────────────────┘
+
+Layer 6: XSS PROTECTION
+┌────────────────────────────────────┐
+│ Output escaping                    │
+│ - htmlspecialchars() everywhere    │
+│ - ENT_QUOTES for attributes        │
+│ - Prevents script injection        │
+└────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                            FILE RELATIONSHIPS                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+public/index.php                 ← Entry point
+    │
+    ├── Loads: config/config.php
+    ├── Creates: Router
+    └── Calls: Router->dispatch()
+            │
+            └── Routes to: InventoryController
+                    │
+                    ├── Extends: Core/Controller
+                    │       │
+                    │       ├── render()         ← Loads views
+                    │       ├── requireRole()    ← Security
+                    │       └── csrf_verify()    ← CSRF check
+                    │
+                    └── Uses: ProductModel
+                            │
+                            ├── Uses: Core/Database
+                            └── Queries: products & inventory tables
+
+Views Hierarchy:
+    layouts/main.php             ← Wrapper
+        │
+        ├── Includes: css/app.css
+        ├── Includes: Bootstrap CSS
+        └── Wraps: inventory/index.php
+                │
+                ├── Loops: Product cards
+                ├── Shows: Modals
+                └── Includes: js/inventory.js
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         QUICK REFERENCE GUIDE                              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📁 KEY FILES TO EDIT:
+├── Add feature: app/Controllers/InventoryController.php
+├── Database ops: app/Models/ProductModel.php
+├── UI changes: app/Views/inventory/index.php
+├── Styling: public/css/app.css
+└── Interactions: public/js/inventory.js
+
+🔗 URLS:
+├── View: /inventory
+├── Filter: /inventory?category=tires
+├── Add: /inventory/add (POST)
+├── Update: /inventory/updateStock (POST)
+└── Delete: /inventory/delete (POST)
+
+👤 TEST ACCOUNTS:
+├── Owner: owner@store.com / owner123
+├── Manager: manager@store.com / manager123
+└── Personnel: personnel@store.com / staff123
+
+📊 DATABASE:
+├── Database: endterm_pos
+├── Tables: products, inventory
+└── Setup: database/schema.sql + database/seed.sql
+
+🎨 STYLING:
+├── Colors: Defined in :root CSS variables
+├── Layout: CSS Grid (responsive)
+├── Components: Cards, modals, buttons
+└── Framework: Custom CSS + Bootstrap navbar
+
+🔧 CONFIGURATION:
+├── Database: config/config.php
+├── Routing: app/Core/Router.php
+└── Constants: BASE_URL (auto-detected)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                            END OF OVERVIEW
+═══════════════════════════════════════════════════════════════════════════
