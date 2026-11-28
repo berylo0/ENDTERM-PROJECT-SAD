@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS products (
     id          INT            AUTO_INCREMENT PRIMARY KEY,
     name        VARCHAR(150)   NOT NULL,
     description TEXT,
+    category    ENUM('engine_oil','engine_coolant','gear_oil','accessories','tires','rims','chains','sprockets','maintenance') NOT NULL DEFAULT 'accessories',
     barcode     VARCHAR(100)   UNIQUE,
     price       DECIMAL(10,2)  NOT NULL,
     is_active   TINYINT(1)     NOT NULL DEFAULT 1,

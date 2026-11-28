@@ -1,0 +1,450 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  INVENTORY PAGE - VISUAL PREVIEW                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ NAVIGATION BAR (Dark Background)                                          │
+│ ┌────────────────────────────────────────────────────────────────────┐   │
+│ │ 🏍️ App Logo    [Sales (POS)] [Inventory] [Products]               │   │
+│ │                                     John Doe [manager] [Logout] │   │
+│ └────────────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PAGE HEADER                                                               │
+│ ┌────────────────────────────────────────────────────────────────────┐   │
+│ │ Inventory Management                      [+ Add Product] ◄── BUTTON│   │
+│ │ Manage your products and stock levels                              │   │
+│ └────────────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ SUCCESS ALERT (Auto-dismisses after 5 seconds)                           │
+│ ┌────────────────────────────────────────────────────────────────────┐   │
+│ │ ✓ Product added successfully!                                      │   │
+│ └────────────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ CATEGORY FILTER TABS                                                     │
+│ ┌────────────────────────────────────────────────────────────────────┐   │
+│ │ [All Products] [Engine Oil] [Engine Coolant] [Gear Oil]            │   │
+│ │ [Accessories] [Tires] [Rims] [Chains] [Sprockets] [Maintenance]   │   │
+│ └────────────────────────────────────────────────────────────────────┘   │
+│                   ↑ Highlighted tab (blue background)                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ PRODUCT CARDS GRID (3-4 per row on desktop)                              │
+│                                                                           │
+│ ╔══════════════════╗  ╔══════════════════╗  ╔══════════════════╗         │
+│ ║ ENGINE OIL       ║  ║ ENGINE COOLANT   ║  ║ GEAR OIL         ║         │
+│ ║                  ║  ║            [Low] ║  ║                  ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ Motul 7100       ║  ║ Engine Coolant   ║  ║ Motul Gear 300   ║         │
+│ ║ 10W40            ║  ║ Green            ║  ║                  ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ Fully synthetic  ║  ║ Radiator coolant ║  ║ Transmission oil ║         │
+│ ║ motorcycle       ║  ║ 1L - Green       ║  ║ for motorcycles  ║         │
+│ ║ engine oil 1L    ║  ║ formula          ║  ║ 1L               ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ ₱650.00          ║  ║ ₱180.00          ║  ║ ₱580.00          ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ ┌──────────────┐ ║  ║ ┌──────────────┐ ║  ║ ┌──────────────┐ ║         │
+│ ║ │Stock: 45 units│ ║  ║ │Stock: 8 units│ ║  ║ │Stock: 20 units│ ║         │
+│ ║ └──────────────┘ ║  ║ └──────────────┘ ║  ║ └──────────────┘ ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ [Update Stock]   ║  ║ [Update Stock]   ║  ║ [Update Stock]   ║         │
+│ ║ [Delete]         ║  ║ [Delete]         ║  ║ [Delete]         ║         │
+│ ╚══════════════════╝  ╚══════════════════╝  ╚══════════════════╝         │
+│         ↑                      ↑                                          │
+│    Normal card          Low stock card                                    │
+│                        (orange border)                                    │
+│                                                                           │
+│ ╔══════════════════╗  ╔══════════════════╗  ╔══════════════════╗         │
+│ ║ ACCESSORIES      ║  ║ TIRES            ║  ║ MAINTENANCE      ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ Phone Holder     ║  ║ Metzeler Tire    ║  ║ Brake Pad Set    ║         │
+│ ║                  ║  ║ 100/80           ║  ║ Front            ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ Universal        ║  ║ Front motorcycle ║  ║ Ceramic brake    ║         │
+│ ║ motorcycle       ║  ║ tire 100/80-17   ║  ║ pads - Front     ║         │
+│ ║ phone mount      ║  ║                  ║  ║                  ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ ₱220.00          ║  ║ ₱2,800.00        ║  ║ ₱380.00          ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ ┌──────────────┐ ║  ║ ┌──────────────┐ ║  ║ ┌──────────────┐ ║         │
+│ ║ │Stock: 50 units│ ║  ║ │Stock: 12 units│ ║  ║ │Stock: 22 units│ ║         │
+│ ║ └──────────────┘ ║  ║ └──────────────┘ ║  ║ └──────────────┘ ║         │
+│ ║                  ║  ║                  ║  ║                  ║         │
+│ ║ [Update Stock]   ║  ║ [Update Stock]   ║  ║ [Update Stock]   ║         │
+│ ║ [Delete]         ║  ║ [Delete]         ║  ║ [Delete]         ║         │
+│ ╚══════════════════╝  ╚══════════════════╝  ╚══════════════════╝         │
+│                                                                           │
+│ ... and 20 more products ...                                             │
+│                                                                           │
+└──────────────────────────────────────────────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     ADD PRODUCT MODAL (Centered)                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+                     ┌────────────────────────────────┐
+                     │ Add New Product            [×] │
+                     ├────────────────────────────────┤
+                     │                                │
+                     │ Product Name *                 │
+                     │ ┌──────────────────────────┐   │
+                     │ │                          │   │
+                     │ └──────────────────────────┘   │
+                     │                                │
+                     │ Category *                     │
+                     │ ┌──────────────────────────┐   │
+                     │ │ Select a category    ▼  │   │
+                     │ └──────────────────────────┘   │
+                     │                                │
+                     │ Price (₱) *                    │
+                     │ ┌──────────────────────────┐   │
+                     │ │                          │   │
+                     │ └──────────────────────────┘   │
+                     │                                │
+                     │ Initial Stock *                │
+                     │ ┌──────────────────────────┐   │
+                     │ │ 0                        │   │
+                     │ └──────────────────────────┘   │
+                     │                                │
+                     │ Description                    │
+                     │ ┌──────────────────────────┐   │
+                     │ │                          │   │
+                     │ │                          │   │
+                     │ │                          │   │
+                     │ └──────────────────────────┘   │
+                     │                                │
+                     │        [Cancel] [Add Product]  │
+                     └────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                   UPDATE STOCK MODAL (Centered)                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+                     ┌────────────────────────────────┐
+                     │ Update Stock               [×] │
+                     ├────────────────────────────────┤
+                     │                                │
+                     │ Motul 7100 10W40               │
+                     │                                │
+                     │ Current Stock: 45 units        │
+                     │                                │
+                     │ New Stock Quantity *           │
+                     │ ┌──────────────────────────┐   │
+                     │ │ 45                       │   │
+                     │ └──────────────────────────┘   │
+                     │                                │
+                     │        [Cancel] [Update Stock] │
+                     └────────────────────────────────┘
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                        MOBILE VIEW (< 768px)                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┐
+│ ☰ App Logo   [Menu] │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ Inventory Management │
+│ Manage your products │
+│                      │
+│   [+ Add Product]    │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ Category Tabs        │
+│ ◄─── Scroll ───►     │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ ╔════════════════╗   │
+│ ║ ENGINE OIL     ║   │
+│ ║                ║   │
+│ ║ Motul 7100     ║   │
+│ ║ 10W40          ║   │
+│ ║                ║   │
+│ ║ ₱650.00        ║   │
+│ ║                ║   │
+│ ║ Stock: 45      ║   │
+│ ║                ║   │
+│ ║ [Update Stock] ║   │
+│ ║ [Delete]       ║   │
+│ ╚════════════════╝   │
+└──────────────────────┘
+
+┌──────────────────────┐
+│ ╔════════════════╗   │
+│ ║ COOLANT        ║   │
+│ ║ [Low Stock]    ║   │
+│ ║                ║   │
+│ ║ Engine Coolant ║   │
+│ ║ Green          ║   │
+│ ║                ║   │
+│ ║ ₱180.00        ║   │
+│ ║                ║   │
+│ ║ Stock: 8       ║   │
+│ ║                ║   │
+│ ║ [Update Stock] ║   │
+│ ║ [Delete]       ║   │
+│ ╚════════════════╝   │
+└──────────────────────┘
+
+... stacked vertically ...
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         COLOR SCHEME                                       ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PRIMARY (Blue):    #2563eb  ████  Buttons, Active tabs
+SUCCESS (Green):   #16a34a  ████  Success alerts
+WARNING (Orange):  #ea580c  ████  Low stock badges
+DANGER (Red):      #dc2626  ████  Out of stock, Delete buttons
+SECONDARY (Gray):  #64748b  ████  Cancel buttons, Labels
+LIGHT (Gray):      #f8fafc  ████  Page background
+WHITE:             #ffffff  ████  Card backgrounds
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     INTERACTIVE ELEMENTS                                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+BUTTONS:
+─────────────────────────────────────────────────
+[+ Add Product]  ← Primary blue button, white text
+[Update Stock]   ← Secondary gray button
+[Delete]         ← Red danger button
+[Cancel]         ← Light gray button
+
+BADGES:
+─────────────────────────────────────────────────
+[Low Stock]      ← Orange background, dark text
+[Out of Stock]   ← Red background, white text
+
+CATEGORY TABS:
+─────────────────────────────────────────────────
+[All Products]   ← Active: Blue background, white text
+[Engine Oil]     ← Inactive: Light gray, dark text
+  (hover)        ← White background, blue border
+
+CARDS:
+─────────────────────────────────────────────────
+Normal card:     White background, subtle shadow
+  (hover)        ← Lifts up slightly (transform)
+Low stock card:  Orange border (2px)
+  (hover)        ← Lifts up with orange border
+
+MODALS:
+─────────────────────────────────────────────────
+Background:      Semi-transparent black overlay
+Content:         White box, centered, rounded corners
+Animation:       Fades in + slides up from bottom
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         USER INTERACTIONS                                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+FILTERING:
+1. Click category tab (e.g., "Tires")
+2. URL changes to: /inventory?category=tires
+3. Page shows only tire products
+4. Tab highlighted in blue
+
+ADDING PRODUCT:
+1. Click "Add Product" button (top right)
+2. Modal slides up
+3. Fill form fields
+4. Click "Add Product"
+5. Modal closes
+6. Green success alert appears
+7. New product card appears in grid
+8. Alert auto-dismisses after 5 seconds
+
+UPDATING STOCK:
+1. Click "Update Stock" on any card
+2. Modal appears with product name and current stock
+3. Enter new quantity
+4. Click "Update Stock"
+5. Modal closes
+6. Green success alert
+7. Card shows new stock number
+
+DELETING PRODUCT:
+1. Click "Delete" on card (Owner only)
+2. Browser confirmation dialog:
+   "Are you sure you want to delete 'Product Name'?"
+3. Click OK
+4. Product card disappears
+5. Green success alert
+
+LOW STOCK BEHAVIOR:
+- When stock ≤ 10:
+  • Orange "Low Stock" badge appears
+  • Card gets orange border
+  • Visual warning to reorder
+
+OUT OF STOCK:
+- When stock = 0:
+  • Red "Out of Stock" badge
+  • Stock number in red text
+  • Urgent visual indicator
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                      SAMPLE PRODUCTS PREVIEW                               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+ENGINE OILS (3 products):
+─────────────────────────────────────────────────
+1. Motul 7100 10W40        ₱650.00  Stock: 45
+2. Shell Advance AX7        ₱480.00  Stock: 60
+3. Castrol POWER1           ₱320.00  Stock: 80
+
+ENGINE COOLANTS (2 products):
+─────────────────────────────────────────────────
+4. Engine Coolant Green     ₱180.00  Stock: 30
+5. Engine Coolant Red       ₱195.00  Stock: 25
+
+GEAR OILS (2 products):
+─────────────────────────────────────────────────
+6. Motul Gear 300           ₱580.00  Stock: 20
+7. Shell Spirax S5          ₱420.00  Stock: 35
+
+ACCESSORIES (4 products):
+─────────────────────────────────────────────────
+8. Motorcycle Cover         ₱350.00  Stock: 15
+9. Helmet Lock              ₱180.00  Stock: 40
+10. Phone Holder            ₱220.00  Stock: 50
+11. USB Charger             ₱280.00  Stock: 30
+
+TIRES (3 products):
+─────────────────────────────────────────────────
+12. Metzeler Tire 100/80   ₱2,800.00  Stock: 12
+13. IRC Tire 120/70        ₱3,200.00  Stock: 10
+14. Dunlop D404            ₱2,500.00  Stock: 15
+
+RIMS (2 products):
+─────────────────────────────────────────────────
+15. Alloy Rim 17"          ₱1,800.00  Stock: 8
+16. Spoke Rim 18"          ₱1,200.00  Stock: 10
+
+CHAINS (2 products):
+─────────────────────────────────────────────────
+17. Drive Chain 428          ₱450.00  Stock: 25
+18. Drive Chain 520          ₱680.00  Stock: 18
+
+SPROCKETS (2 products):
+─────────────────────────────────────────────────
+19. Front Sprocket 14T       ₱180.00  Stock: 35
+20. Rear Sprocket 38T        ₱320.00  Stock: 30
+
+MAINTENANCE (5 products):
+─────────────────────────────────────────────────
+21. Brake Pad Set Front      ₱380.00  Stock: 22
+22. Brake Pad Set Rear       ₱320.00  Stock: 20
+23. Spark Plug NGK           ₱180.00  Stock: 60
+24. Air Filter               ₱250.00  Stock: 40
+25. Oil Filter               ₱120.00  Stock: 55
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                           ANIMATIONS                                       ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PAGE LOAD:
+- Cards fade in sequentially (stagger effect)
+
+CARD HOVER:
+- Card lifts up 4px
+- Shadow becomes larger
+- Transition: 0.3s smooth
+
+MODAL OPEN:
+- Background fades in (0.2s)
+- Modal slides up from bottom (0.3s)
+- Modal fades in (0.3s)
+
+MODAL CLOSE:
+- Reverse of open animation
+- Modal slides down
+- Background fades out
+
+ALERT APPEAR:
+- Slides down from top (0.3s)
+- Fades in
+
+ALERT DISMISS:
+- Fades out (0.3s)
+- Slides up slightly
+- Removes from DOM
+
+BUTTON HOVER:
+- Background color darkens
+- Transition: 0.2s
+
+TAB SWITCH:
+- Active tab animates to blue
+- Previous tab animates to gray
+- Smooth color transition
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         TYPOGRAPHY                                         ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+FONTS:
+System font stack (native fonts for fast loading):
+-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+
+SIZES:
+Page Title (h1):        32px, Bold (Inventory Management)
+Card Title (h3):        20px, Semibold (Product name)
+Price:                  28px, Bold
+Stock:                  16px, Semibold
+Category Badge:         12px, Bold, Uppercase
+Button Text:            14px, Medium
+Body Text:              14px, Regular
+Description:            14px, Regular
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                      ACCESSIBILITY FEATURES                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✓ Keyboard Navigation:
+  - Tab through all interactive elements
+  - Enter to submit forms
+  - Escape to close modals
+
+✓ Screen Reader Support:
+  - ARIA labels on buttons
+  - Semantic HTML (header, main, nav)
+  - Alt text where needed
+
+✓ Color Contrast:
+  - All text meets WCAG AA standards
+  - Sufficient contrast ratios
+
+✓ Focus Indicators:
+  - Visible focus rings on interactive elements
+  - Blue outline on focused inputs
+
+✓ Touch Targets:
+  - Minimum 44x44px for mobile buttons
+  - Adequate spacing between clickable elements
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          END OF VISUAL PREVIEW
+═══════════════════════════════════════════════════════════════════════════

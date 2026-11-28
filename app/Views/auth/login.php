@@ -1,36 +1,25 @@
 <?php
 /**
  * Login form view — rendered inside layouts/auth.php.
- *
- * Variables injected by AuthController::login() via Controller::render():
- *   string|null $error   — validation / auth failure message (optional)
- *
- * Task 10 — US-1.1 AC1, US-1.3 AC1
  */
-
-// $error may be absent when this view is rendered on a fresh GET request.
 $error = $error ?? null;
 ?>
 
-<h4 class="card-title text-center mb-4">
-    <?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?>
-</h4>
-
 <?php if ($error !== null && $error !== ''): ?>
-    <div class="alert alert-danger" role="alert">
-        <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+    <div class="alert" role="alert">
+        🚫 <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
-<form method="POST" action="<?= htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8') ?>/login" novalidate>
+<form method="POST" action="<?= htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8') ?>/login" class="login-form" novalidate>
     <input
         type="hidden"
         name="csrf_token"
         value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
     >
 
-    <div class="mb-3">
-        <label for="email" class="form-label">Email address</label>
+    <div class="form-group">
+        <label for="email" class="form-label">📧 Email Address</label>
         <input
             type="email"
             class="form-control"
@@ -38,12 +27,13 @@ $error = $error ?? null;
             name="email"
             required
             autocomplete="email"
+            placeholder="Enter your email"
             value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
         >
     </div>
 
-    <div class="mb-3">
-        <label for="password" class="form-label">Password</label>
+    <div class="form-group">
+        <label for="password" class="form-label">🔒 Password</label>
         <input
             type="password"
             class="form-control"
@@ -51,8 +41,11 @@ $error = $error ?? null;
             name="password"
             required
             autocomplete="current-password"
+            placeholder="Enter your password"
         >
     </div>
 
-    <button type="submit" class="btn btn-primary w-100">Login</button>
+    <button type="submit" class="login-btn">
+        Login to Dashboard
+    </button>
 </form>
