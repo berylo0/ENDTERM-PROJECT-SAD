@@ -1,0 +1,189 @@
+================================================================================
+                        ROOT CAUSE ANALYSIS
+================================================================================
+
+THE PROBLEM
+───────────
+Accessing http://localhost/ENDTERM-PROJECT-SAD/app/Views/home/index.php directly
+showed only an emoji and text with NO CSS and NO LAYOUT WRAPPER.
+
+SYMPTOM: "Why doesn't the CSS load? Why isn't the layout wrapping the view?"
+
+THE ROOT CAUSE (Primary)
+───────────────────────
+The RewriteBase in public/.htaccess was WRONG:
+
+    ❌ WRONG:   RewriteBase /ENDTERM_PROJECT_SAD/public
+    ✅ CORRECT: RewriteBase /ENDTERM-PROJECT-SAD/public
+
+The folder has HYPHENS (-) but the RewriteBase had UNDERSCORES (_).
+
+WHY THIS BROKE EVERYTHING
+─────────────────────────
+1. User requests any URL like /login
+2. Apache checks the RewriteBase: /ENDTERM_PROJECT_SAD/public (underscores)
+3. Apache compares: "Is the current request within /ENDTERM_PROJECT_SAD/public?"
+4. ANSWER: NO! Because the actual folder is /ENDTERM-PROJECT-SAD (hyphens)
+5. RewriteBase doesn't match
+6. URL rewriting rules DON'T APPLY
+7. Request falls through to filesystem
+8. User might get static files instead of routing through index.php
+
+WHAT HAPPENED NEXT
+──────────────────
+When someone accessed /app/Views/home/index.php directly:
+
+1. This file was served AS-IS by Apache (not through index.php)
+2. The view file has PHP code that uses BASE_URL and helpers
+3. But BASE_URL is never defined (it's set in public/index.php)
+4. And helpers are never loaded (they're in config/config.php)
+5. So the CSS link becomes broken
+6. And the layout wrapper may fail
+
+The fix addresses this in multiple ways:
+
+1. CORRECT the RewriteBase so routing works
+2. PROTECT the /app folder so direct access returns 403
+3. ADD HELPERS that work even if BASE_URL isn't defined
+4. USE HELPERS in all views so they're consistent
+
+THE 5-LAYER PROBLEM
+───────────────────
+
+Layer 1 (Root Cause): RewriteBase underscores instead of hyphens
+  └─→ URLs don't rewrite to index.php
+  └─→ Requests hit filesystem instead of Router
+  └─→ Views can be accessed directly
+
+Layer 2 (Cascading Issue): No root .htaccess protection
+  └─→ Sensitive files are directly accessible
+  └─→ /app/Views/home/index.php can be served as static file
+  └─→ BASE_URL never gets defined
+
+Layer 3 (Missing Infrastructure): No asset() and url() helpers
+  └─→ All views have hard-coded BASE_URL
+  └─→ When BASE_URL not defined, links break
+  └─→ CSS paths break
+
+Layer 4 (Maintenance Burden): Asset paths scattered everywhere
+  └─→ HTML files repeat BASE_URL concatenation
+  └─→ Hard to maintain
+  └─→ Error-prone
+
+Layer 5 (Consistency): URL paths scattered everywhere
+  └─→ Same as asset paths
+  └─→ No centralized generation
+
+WHAT MADE IT CONFUSING
+──────────────────────
+The issue seemed like "CSS not loading" but it was really:
+  1. URL rewriting not working (RewriteBase mismatch)
+  2. No protection for direct file access (missing .htaccess)
+  3. No fallbacks for missing BASE_URL (no helpers)
+  4. All three problems together made the page broken
+
+THE FIX
+───────
+✅ Layer 1: Fix RewriteBase from underscores to hyphens
+   Result: URL rewriting works, requests go through index.php
+
+✅ Layer 2: Add root .htaccess protection
+   Result: Sensitive files get 403, can't access /app directly
+
+✅ Layer 3: Add asset() and url() helpers
+   Result: Paths work even if BASE_URL isn't defined
+
+✅ Layer 4: Use asset() in all layouts
+   Result: CSS paths are consistent and centralized
+
+✅ Layer 5: Use url() in all links
+   Result: URL paths are consistent and centralized
+
+AFTER THE FIX: THE FLOW
+──────────────────────
+
+Correct Request:
+  User visits /login
+  ↓
+  public/.htaccess matches RewriteBase /ENDTERM-PROJECT-SAD/public ✅
+  ↓
+  RewriteRule applies: rewrite to index.php
+  ↓
+  index.php executes: sets BASE_URL, loads config (with helpers)
+  ↓
+  Router dispatches to AuthController::login()
+  ↓
+  render('auth/login', [], 'auth') is called
+  ↓
+  View renders
+  ↓
+  Layout wraps it with asset('css/app.css') ✅
+  ↓
+  CSS loads, page displays with design
+
+Attempted Direct Access:
+  User visits /app/Views/home/index.php
+  ↓
+  root .htaccess blocks it: Require all denied ✅
+  ↓
+  Apache returns 403 Forbidden
+  ↓
+  User can't bypass the Router
+
+PROOF IT'S FIXED
+────────────────
+Test these:
+
+1. http://localhost/ENDTERM-PROJECT-SAD/ 
+   → Should show landing page WITH DESIGN (black/yellow)
+
+2. http://localhost/ENDTERM-PROJECT-SAD/app/Views/home/index.php
+   → Should show 403 Forbidden (can't access directly)
+
+3. http://localhost/ENDTERM-PROJECT-SAD/public/test-routing.php
+   → Should show all checks passing (BASE_URL correct, CSS exists)
+
+THE KEY INSIGHT
+───────────────
+This wasn't just a "typo in RewriteBase" problem.
+
+It was a CASCADING failure:
+  1. Wrong RewriteBase breaks routing
+  2. Broken routing means views can be accessed directly
+  3. Direct access means no BASE_URL definition
+  4. No BASE_URL means broken CSS paths
+  5. Broken CSS paths mean design doesn't load
+
+The fix addresses ALL FIVE layers:
+  1. Correct RewriteBase
+  2. Add protection
+  3. Add fallback helpers
+  4. Use helpers consistently
+  5. Use helpers everywhere
+
+This is why just fixing the RewriteBase alone wouldn't have been enough.
+The system needed protection at multiple layers.
+
+================================================================================
+BOTTOM LINE
+================================================================================
+
+ROOT CAUSE: RewriteBase had underscores (_ ) instead of hyphens (- )
+
+CASCADING FAILURES:
+  • URL rewriting didn't work
+  • Views could be accessed directly
+  • BASE_URL wasn't defined
+  • CSS paths were broken
+  • Design didn't load
+
+THE FIX: 5-layer approach
+  1. Correct the RewriteBase
+  2. Protect sensitive directories
+  3. Add asset() and url() helpers
+  4. Use asset() in all CSS links
+  5. Use url() in all links
+
+RESULT: ✅ CSS loads, design visible, all links work, sensitive files protected
+
+================================================================================

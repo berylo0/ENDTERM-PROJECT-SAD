@@ -1,0 +1,313 @@
+/* Inventory Page Styles */
+@import '../base/tokens.css';
+
+/* Stat cards grid - fixed overflow bug */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.stat-card {
+  background-color: var(--black-900);
+  border: var(--border-width) solid var(--black-600);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Critical: prevents grid overflow */
+  overflow: hidden;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--gray-500);
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-value {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  font-weight: 700;
+  color: var(--white-100);
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-value.highlight {
+  color: var(--yellow-primary);
+}
+
+/* Toolbar */
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: var(--space-md);
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+  .toolbar {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background-color: var(--black-900);
+  border: var(--border-width) solid var(--black-600);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  color: var(--white-100);
+  font-size: 14px;
+  flex: 1;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: var(--gray-500);
+}
+
+.filter-select {
+  background-color: var(--black-900);
+  border: var(--border-width) solid var(--black-600);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  color: var(--white-100);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.filter-select:hover {
+  border-color: var(--black-500);
+}
+
+.clear-link {
+  color: var(--gray-500);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.clear-link:hover {
+  color: var(--white-100);
+}
+
+/* Table */
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: var(--space-2xl);
+}
+
+.inventory-table thead {
+  background-color: var(--black-800);
+  position: sticky;
+  top: 64px; /* Below header */
+  z-index: 10;
+}
+
+.inventory-table th {
+  padding: 12px var(--space-md);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: var(--border-width) solid var(--black-600);
+}
+
+.inventory-table th:last-child {
+  text-align: center;
+}
+
+.inventory-table td {
+  padding: 14px var(--space-md);
+  color: var(--white-100);
+  border-bottom: var(--border-width) solid var(--black-800);
+  vertical-align: middle;
+}
+
+.inventory-table tbody tr:hover {
+  background-color: var(--black-800);
+}
+
+.product-name-cell {
+  font-weight: 500;
+}
+
+.product-desc {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 4px;
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeric.bold {
+  font-weight: 600;
+  color: var(--white-100);
+}
+
+.actions-cell {
+  text-align: center;
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.action-btn {
+  background-color: transparent;
+  border: none;
+  color: var(--gray-500);
+  cursor: pointer;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background-color: var(--black-700);
+  color: var(--white-100);
+}
+
+.action-btn.delete:hover {
+  color: var(--red-400);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-in-stock {
+  background-color: rgba(100, 100, 100, 0.2);
+  color: var(--white-100);
+}
+
+.badge-low-stock {
+  background-color: rgba(255, 215, 0, 0.1);
+  color: var(--yellow-primary);
+}
+
+.badge-out-of-stock {
+  background-color: rgba(204, 45, 45, 0.1);
+  color: var(--red-400);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+  background-color: var(--black-900);
+  border: var(--border-width) solid var(--black-600);
+  border-radius: var(--radius-lg);
+  color: var(--gray-500);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-lg);
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white-100);
+  margin-bottom: var(--space-md);
+}
+
+.empty-description {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: var(--space-xl);
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-top: var(--space-2xl);
+}
+
+.pagination a,
+.pagination span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: var(--border-width) solid var(--black-600);
+  border-radius: var(--radius-md);
+  color: var(--white-100);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.pagination a:hover {
+  background-color: var(--black-800);
+  border-color: var(--black-500);
+}
+
+.pagination .active {
+  background-color: var(--yellow-primary);
+  color: var(--black-900);
+  border-color: var(--yellow-primary);
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+  
+  .inventory-table thead {
+    position: static;
+  }
+  
+  .actions-cell {
+    display: none;
+  }
+}

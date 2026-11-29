@@ -39,9 +39,23 @@ class AuthController extends Controller
 
         // ── GET ──────────────────────────────────────────────────────────────
         if (!$this->isPost()) {
-            // Already authenticated → send to role home (REQ-6.1)
+            // Already authenticated → validate session user exists and redirect
+            // (REQ-6.1, but only if the session is valid)
             if (!empty($_SESSION['user_id'])) {
-                $this->redirect($this->roleHome($_SESSION['role'] ?? ''));
+                // Validate that the user still exists in the database
+                $pdo       = Database::getInstance();
+                $userModel = new UserModel($pdo);
+                $user      = $userModel->findById((int) $_SESSION['user_id']);
+                
+                if ($user !== null && (bool) $user['is_active']) {
+                    // Session is valid → redirect to dashboard
+                    $this->redirect($this->roleHome($user['role']));
+                    return;
+                } else {
+                    // Session user is invalid or inactive → destroy session and show form
+                    session_destroy();
+                    $_SESSION = [];
+                }
             }
 
             $this->csrf_token();
@@ -97,6 +111,7 @@ class AuthController extends Controller
 
     /**
      * GET /logout — destroy the session and return to the login page.
+     * Clears the session and cookie to ensure clean logout.
      *
      * REQ-6.8, US-1.1 AC4
      */
@@ -106,7 +121,27 @@ class AuthController extends Controller
             session_start();
         }
 
+        // Clear all session data
+        $_SESSION = [];
+
+        // Delete the session cookie
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+
+        // Destroy the session on the server
         session_destroy();
+
+        // Redirect to login (safe because session is destroyed)
         $this->redirect('/login');
     }
 }

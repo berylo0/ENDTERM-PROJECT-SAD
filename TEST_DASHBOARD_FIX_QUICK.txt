@@ -1,0 +1,169 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+║               DASHBOARD SELF-REDIRECT FIX - QUICK TEST GUIDE                ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+ROOT CAUSE:
+  /dashboard was routing to HomeController::index() instead of dashboard()
+  → index() redirects to /dashboard when logged in
+  → Infinite loop
+
+FIX:
+  Added alias: /dashboard → /home/dashboard
+  Removed redirect from landing page
+
+═════════════════════════════════════════════════════════════════════════════
+
+TEST USERS:
+
+  owner@store.com / owner123             [Owner role]
+  manager@store.com / manager123         [Manager role]
+  personnel@store.com / staff123         [Store Personnel role]
+
+═════════════════════════════════════════════════════════════════════════════
+
+QUICK TEST (2 minutes):
+
+Step 1: Clear Session
+  → Open browser DevTools (F12)
+  → Application → Cookies → Delete all for localhost
+  → Or use private/incognito window
+
+Step 2: Test Unauthenticated /dashboard
+  → Visit: http://localhost/ENDTERM-PROJECT-SAD/public/dashboard
+  → Expected: Redirect to /login (once)
+  → See: Login form (NO error, NO loop)
+  → Check DevTools Network: 2 requests (302 redirect, 200 login form)
+
+Step 3: Valid Login
+  → Email: owner@store.com
+  → Password: owner123
+  → Click "Sign In"
+  → Expected: Redirect to /dashboard and dashboard loads
+  → See: Welcome message "Welcome, Store Owner"
+  → Check Network: 3 requests (POST, 302 redirect, GET dashboard)
+
+Step 4: Refresh Dashboard
+  → Press F5 on dashboard page
+  → Expected: Page reloads WITHOUT redirect
+  → Check Network: 1 request (GET /dashboard = 200)
+
+Step 5: Logout
+  → Click Logout button
+  → Expected: Redirect to /login (once)
+  → See: Login form
+  → Session cookie cleared
+
+═════════════════════════════════════════════════════════════════════════════
+
+PASS/FAIL CRITERIA:
+
+✓ PASS if:
+  • No "Internal Error: Attempted redirect" message
+  • No infinite redirect loops
+  • Dashboard loads after login
+  • Refresh works without redirect
+  • Logout clears session
+  • Can log in again after logout
+  • Network tab shows reasonable request counts
+
+✗ FAIL if:
+  • Still see "Internal Error" message
+  • ERR_TOO_MANY_REDIRECTS
+  • Dashboard doesn't load
+  • Redirect loop occurs
+  • Session cookie not clearing
+
+═════════════════════════════════════════════════════════════════════════════
+
+DEBUGGING:
+
+If test fails:
+
+1. Check log file for call stack:
+   File: storage/logs/redirect-errors.log
+   Shows: Which function called redirect('/dashboard')
+
+2. Browser DevTools Network tab:
+   - Look for chain of requests
+   - Identify where loop happens
+
+3. Check session state:
+   DevTools → Application → Cookies
+   PHPSESSID should exist after login
+   PHPSESSID should be GONE after logout
+
+═════════════════════════════════════════════════════════════════════════════
+
+ROUTES TESTED:
+
+Landing Page:    http://localhost/ENDTERM-PROJECT-SAD/
+                 http://localhost/ENDTERM-PROJECT-SAD/public/
+
+Login:          http://localhost/ENDTERM-PROJECT-SAD/public/login
+
+Dashboard:      http://localhost/ENDTERM-PROJECT-SAD/public/dashboard
+
+Logout:         http://localhost/ENDTERM-PROJECT-SAD/public/logout
+
+═════════════════════════════════════════════════════════════════════════════
+
+EXPECTED REDIRECT CHAINS:
+
+Chart 1: Unauthenticated → Dashboard
+  GET /dashboard (no session)
+    ├─ requireRole() fails
+    └─ 302 → /login
+  
+  GET /login (new session)
+    └─ 200 (login form)
+
+Requests: 2 ✓ (1 redirect + 1 load)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Chart 2: Valid Login
+  POST /login (email+password)
+    └─ 302 → /dashboard
+  
+  GET /dashboard (authenticated)
+    └─ 200 (dashboard)
+
+Requests: 2 ✓ (POST redirect + GET dashboard)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Chart 3: Refresh Dashboard
+  GET /dashboard (authenticated)
+    └─ 200 (dashboard)
+
+Requests: 1 ✓ (no redirect)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Chart 4: Logout
+  GET /logout
+    ├─ Destroy session
+    └─ 302 → /login
+  
+  GET /login (no session)
+    └─ 200 (login form)
+
+Requests: 2 ✓ (1 redirect + 1 load)
+
+═════════════════════════════════════════════════════════════════════════════
+
+SIGN-OFF:
+
+After passing all tests above, sign off with:
+
+  Route /dashboard: ✓ Fixed
+  Infinite loop: ✓ Resolved
+  Session handling: ✓ Correct
+  All redirects: ✓ Proper chains
+  Test users: ✓ All roles working
+
+═════════════════════════════════════════════════════════════════════════════
+
+STATUS: ✅ READY FOR TESTING
+
+═════════════════════════════════════════════════════════════════════════════

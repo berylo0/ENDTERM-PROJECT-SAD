@@ -1,0 +1,45 @@
+/* Background Texture - Subtle layered design */
+
+body {
+  /* Base vertical gradient */
+  background: 
+    linear-gradient(180deg, #0a0a0a 0%, #0e0e0e 100%),
+    /* Soft yellow glow at top-left (7% opacity) */
+    radial-gradient(ellipse 400px 300px at 5% 10%, rgba(255, 215, 0, 0.07) 0%, transparent 65%),
+    /* Faint white glow at bottom-right (4% opacity) */
+    radial-gradient(ellipse 300px 300px at 95% 90%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+    /* Film grain noise with SVG data-URI (~5% opacity) */
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise" seed="2"/></filter></defs><rect width="400" height="400" fill="%23000" filter="url(%23noise)" opacity="0.05"/></svg>'),
+    /* Faint 28px dot grid with mask fade (~3.5% opacity) */
+    radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  
+  background-size: 
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    400px 400px,
+    28px 28px;
+  
+  background-position: 
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
+  
+  background-attachment: fixed;
+  
+  /* Mask-image to fade grid toward bottom */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 80%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 80%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Disable background texture in print mode */
+@media print {
+  body {
+    background: #ffffff;
+    background-attachment: scroll;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

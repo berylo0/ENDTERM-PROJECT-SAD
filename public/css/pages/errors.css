@@ -1,0 +1,74 @@
+/* Error pages - 403, 404 */
+@import '../base/tokens.css';
+
+.error-page {
+  background-color: var(--black-950);
+  color: var(--white-100);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  padding: var(--space-xl);
+}
+
+.error-container {
+  text-align: center;
+  max-width: 540px;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--gray-500);
+  line-height: 1;
+  margin-bottom: var(--space-xl);
+  letter-spacing: -0.02em;
+}
+
+.error-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white-100);
+  margin: 0 0 var(--space-md) 0;
+  line-height: 1.2;
+}
+
+.error-description {
+  font-size: 16px;
+  color: var(--gray-500);
+  margin: 0 0 var(--space-2xl) 0;
+  line-height: 1.5;
+}
+
+.error-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--yellow-primary);
+  color: var(--black-900);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+  border: 1px solid var(--yellow-primary);
+}
+
+.error-btn:hover {
+  background-color: var(--yellow-hover);
+  border-color: var(--yellow-hover);
+}
+
+@media (max-width: 768px) {
+  .error-code {
+    font-size: 80px;
+  }
+  
+  .error-title {
+    font-size: 24px;
+  }
+  
+  .error-description {
+    font-size: 14px;
+  }
+}

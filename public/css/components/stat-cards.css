@@ -1,0 +1,141 @@
+/**
+ * Stat Cards Component
+ * Responsive, non-overflowing stat cards with proper typography and color system
+ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.stat-card {
+  min-width: 0; /* Critical for overflow prevention */
+  overflow: hidden;
+  background: var(--grad-surface, linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%));
+  border: 1px var(--border-soft, solid #222);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.stat-card:hover {
+  border-color: var(--gold, #FFD700);
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Stat Label - Small, one line, ellipsis on overflow */
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted, #888);
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Stat Value - Large, clamped, tabular-nums, NO OVERFLOW */
+.stat-value {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-white, #fff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Default value color: white */
+.stat-value {
+  color: var(--text-white, #fff);
+}
+
+/* Low stock count: yellow */
+.stat-card.low-stock .stat-value {
+  color: var(--gold, #FFD700);
+}
+
+/* Out of stock count: muted red */
+.stat-card.out-of-stock .stat-value {
+  color: var(--danger-muted, #d9534f);
+}
+
+/* Icon - Small SVG in glass square (top-right) */
+.stat-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.stat-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: clamp(1.1rem, 0.8rem + 1vw, 1.5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
+  }
+
+  .stat-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .stat-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}

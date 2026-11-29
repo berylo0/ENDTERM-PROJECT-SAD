@@ -2,16 +2,16 @@
 /**
  * Login form view — rendered inside layouts/auth.php.
  */
-$error = $error ?? null;
+$error ??= null;
 ?>
 
 <?php if ($error !== null && $error !== ''): ?>
-    <div class="alert" role="alert">
-        🚫 <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+    <div class="alert alert-error" role="alert">
+        <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
     </div>
 <?php endif; ?>
 
-<form method="POST" action="<?= htmlspecialchars(BASE_URL, ENT_QUOTES, 'UTF-8') ?>/login" class="login-form" novalidate>
+<form method="POST" action="<?= htmlspecialchars(url('/login'), ENT_QUOTES, 'UTF-8') ?>" class="login-form" novalidate>
     <input
         type="hidden"
         name="csrf_token"
@@ -19,7 +19,7 @@ $error = $error ?? null;
     >
 
     <div class="form-group">
-        <label for="email" class="form-label">📧 Email Address</label>
+        <label for="email" class="form-label">Email Address</label>
         <input
             type="email"
             class="form-control"
@@ -27,13 +27,13 @@ $error = $error ?? null;
             name="email"
             required
             autocomplete="email"
-            placeholder="Enter your email"
+            placeholder="name@example.com"
             value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
         >
     </div>
 
     <div class="form-group">
-        <label for="password" class="form-label">🔒 Password</label>
+        <label for="password" class="form-label">Password</label>
         <input
             type="password"
             class="form-control"
@@ -41,11 +41,11 @@ $error = $error ?? null;
             name="password"
             required
             autocomplete="current-password"
-            placeholder="Enter your password"
+            placeholder="••••••••"
         >
     </div>
 
     <button type="submit" class="login-btn">
-        Login to Dashboard
+        Sign In
     </button>
 </form>

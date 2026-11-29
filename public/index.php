@@ -11,6 +11,7 @@ $dir    = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/\\');
 define('BASE_URL', $scheme . '://' . $host . $dir);
 
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../app/Core/helpers.php';
 
 spl_autoload_register(function (string $class): void {
     $prefix = 'App\\';
@@ -33,3 +34,4 @@ $router->dispatch(
     $_SERVER['REQUEST_URI'] ?? '/',
     $_SERVER['REQUEST_METHOD'] ?? 'GET'
 );
+

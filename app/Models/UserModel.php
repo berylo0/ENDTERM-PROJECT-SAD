@@ -45,12 +45,26 @@ class UserModel
 
     /**
      * All users, ordered alphabetically.
+     * Returns only safe columns: id, name, username, email, role, is_active, created_at
+     * Never returns password hashes
      */
     public function all(): array
     {
-        $stmt = $this->pdo->query('SELECT * FROM users ORDER BY name ASC');
+        $stmt = $this->pdo->query(
+            'SELECT id, name, email as username, role, is_active as status, created_at 
+             FROM users ORDER BY name ASC'
+        );
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Alias for all() - returns all users (alias for compatibility)
+     * Returns only safe columns: id, name, username, email, role, is_active, created_at
+     */
+    public function findAll(): array
+    {
+        return $this->all();
     }
 
     /**

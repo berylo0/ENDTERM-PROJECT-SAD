@@ -3,29 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Page Not Found</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Page Not Found · <?= htmlspecialchars(APP_NAME, ENT_QUOTES) ?></title>
+    <link rel="stylesheet" href="<?= htmlspecialchars(asset('css/base/tokens.css'), ENT_QUOTES) ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars(asset('css/pages/errors.css'), ENT_QUOTES) ?>">
 </head>
-<body class="bg-light d-flex align-items-center" style="min-height: 100vh;">
-
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card shadow-sm text-center">
-                    <div class="card-body p-5">
-                        <h1 class="display-1 fw-bold text-danger">404</h1>
-                        <h2 class="h4 mb-3">Page Not Found</h2>
-                        <p class="text-muted mb-4">
-                            Sorry, the page you are looking for does not exist or may have been moved.
-                            Please check the URL or return to the home page.
-                        </p>
-                        <a href="/" class="btn btn-primary">Back to Home</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<body class="error-page">
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Page not found</h1>
+        <p class="error-description">The page you're looking for doesn't exist or has been moved.</p>
+        <a href="<?= htmlspecialchars(url('/'), ENT_QUOTES) ?>" class="error-btn">Back to home</a>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

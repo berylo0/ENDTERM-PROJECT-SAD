@@ -21,6 +21,7 @@ class Router
     /**
      * Irregular / plural segment -> singular controller word overrides.
      * Checked before the generic de-pluralization rule.
+     * NOTE: Only for controller segments, NOT for actions (actions use their literal names).
      */
     private const SINGULARS = [
         'sales'     => 'sale',
@@ -28,16 +29,17 @@ class Router
         'receipts'  => 'receipt',
         'stocks'    => 'stock',
         'inventory' => 'inventory',
-        'dashboard' => 'home',
     ];
 
     /**
      * Single-segment shorthand aliases → canonical two-segment path.
      * Lets /login and /logout work without a dedicated LoginController.
+     * Also allows /dashboard to route directly to the dashboard action.
      */
     private const ALIASES = [
-        'login'  => 'auth/login',
-        'logout' => 'auth/logout',
+        'login'     => 'auth/login',
+        'logout'    => 'auth/logout',
+        'dashboard' => 'home/dashboard',
     ];
 
     /**
@@ -49,16 +51,45 @@ class Router
         $path = parse_url($uri, PHP_URL_PATH) ?: $uri;
         $path = trim($path, '/');
 
-        // Strip the application's base path prefix (the script's directory portion
-        // of SCRIPT_NAME, e.g. "ENDTERM_PROJECT_SAD/public") so that subfolder
-        // deployments under XAMPP/Apache do not pollute the routing segments.
-        $scriptDir = trim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
-        if ($scriptDir !== '' && str_starts_with($path, $scriptDir)) {
+        // Strip the application's public directory prefix.
+        // For Apache: REQUEST_URI is like "/ENDTERM-PROJECT-SAD/public/dashboard"
+        // We need to extract just "dashboard" (or use it for alias lookup).
+        
+        // Get the directory part of SCRIPT_NAME
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+        $scriptDir = dirname($scriptName);
+        
+        // Convert backslashes to forward slashes and trim
+        $scriptDir = str_replace('\\', '/', $scriptDir);
+        $scriptDir = trim($scriptDir, '/');
+        
+        // Try multiple strategies to strip the deployment path
+        $stripped = false;
+        
+        // Strategy 1: Use SCRIPT_NAME dirname if it looks like a URL path
+        if ($scriptDir !== '' && strpos($scriptDir, 'c:') === false && str_starts_with($path, $scriptDir)) {
             $path = ltrim(substr($path, strlen($scriptDir)), '/');
+            $stripped = true;
+        }
+        
+        // Strategy 2: Strip common deployment patterns
+        if (!$stripped) {
+            $patterns = [
+                'ENDTERM-PROJECT-SAD/public/',
+                'ENDTERM-PROJECT-SAD/',
+            ];
+            
+            foreach ($patterns as $pattern) {
+                if (str_starts_with($path, $pattern)) {
+                    $path = substr($path, strlen($pattern));
+                    $stripped = true;
+                    break;
+                }
+            }
         }
 
         // Resolve single-segment shorthand aliases (e.g. "login" → "auth/login").
-        if (isset(self::ALIASES[$path])) {
+        if (array_key_exists($path, self::ALIASES)) {
             $path = self::ALIASES[$path];
         }
 
@@ -80,7 +111,8 @@ class Router
         if ($actionName === '') {
             // Auth keeps 'login' as its default action; all other controllers
             // default to 'index' (standard convention for bare /controller URIs).
-            $actionName = ($controllerName === 'auth') ? 'login' : 'index';
+            $defaultAction = ($controllerName === 'auth') ? 'login' : 'index';
+            $actionName = $defaultAction;
         }
 
         // Normalize the id: null when absent, int when numeric.
@@ -111,6 +143,7 @@ class Router
         // Pass $id when the action accepts an argument; actions are
         // signature-compatible with action(?int $id) / action($id = null).
         $ref = new \ReflectionMethod($controller, $action);
+
         if ($ref->getNumberOfParameters() > 0) {
             $controller->{$action}($id);
         } else {

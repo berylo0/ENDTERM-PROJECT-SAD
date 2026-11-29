@@ -1,0 +1,150 @@
+/* Button Component System */
+
+/* Base button styles */
+.btn {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none; /* Use sentence case */
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+  position: relative;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--yellow-primary);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary button - gradient yellow with black text */
+.btn-primary {
+  background: var(--grad-primary);
+  color: #000000;
+  box-shadow: var(--shadow-glow);
+  position: relative;
+}
+
+/* Inset top highlight for primary buttons */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px 10px 0 0;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow), 0 4px 12px rgba(250, 204, 21, 0.25);
+}
+
+/* Secondary button - glass style */
+.btn-secondary {
+  background: var(--glass);
+  color: var(--white-100);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(250, 204, 21, 0.4);
+}
+
+/* Ghost button - transparent with muted text */
+.btn-ghost {
+  background: transparent;
+  color: var(--gray-500);
+  border: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--white-100);
+  background: var(--glass);
+}
+
+/* Danger button - for destructive actions (red) */
+.btn-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #ef4444;
+  color: var(--white-100);
+  border-color: #ef4444;
+}
+
+/* Icon button - square, used for compact actions */
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gray-500);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-icon:hover:not(:disabled) {
+  color: var(--white-100);
+  background: var(--glass);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Loading state */
+.btn.is-loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Button group */
+.btn-group {
+  display: inline-flex;
+  gap: 8px;
+}
+
+/* Button sizes */
+.btn-sm {
+  height: 32px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .btn {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+}

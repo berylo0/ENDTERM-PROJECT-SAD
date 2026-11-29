@@ -1,85 +1,66 @@
-<!-- Landing Page -->
+<!-- Landing Page Hero -->
 <div class="landing-hero">
     <div class="hero-content">
-        <div class="hero-logo">🏍️</div>
-        <h1 class="hero-title">Motorcycle Parts POS System</h1>
-        <p class="hero-subtitle">Professional Point of Sale & Inventory Management</p>
+        <span class="hero-label">ENYAW System</span>
+        
+        <h1 class="hero-title">
+            Run your motorcycle parts shop<br>with <span class="accent">clarity.</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            Manage inventory, process sales, and keep your business running smoothly all in one place.
+        </p>
+        
         <div class="hero-buttons">
-            <a href="<?= BASE_URL ?>/login" class="hero-btn primary">
-                Login to Dashboard
+            <a href="<?= htmlspecialchars(url('/login'), ENT_QUOTES, 'UTF-8') ?>" class="hero-btn primary">
+                Sign in to dashboard
+            </a>
+            <a href="#features" class="hero-btn secondary">
+                View features
             </a>
         </div>
     </div>
 </div>
 
-<div class="features-section">
-    <div class="container">
-        <h2 class="section-title">System Features</h2>
+<!-- Features Section -->
+<section id="features" class="features-section">
+    <div class="section-container">
+        <h2 class="section-title">
+            Powerful features<br>for your <span class="accent">business.</span>
+        </h2>
         
         <div class="features-grid">
             <div class="feature-card">
-                <div class="feature-icon">📦</div>
-                <h3>Inventory Management</h3>
-                <p>Track 25+ motorcycle parts across 9 categories with real-time stock levels</p>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M5 12a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-6zM14 12a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-6z"/>
+                    </svg>
+                </div>
+                <h3>Inventory Control</h3>
+                <p>Track stock levels, adjust quantities, and manage 25+ motorcycle parts across categories.</p>
             </div>
             
             <div class="feature-card">
-                <div class="feature-icon">💰</div>
-                <h3>Point of Sale</h3>
-                <p>Fast and efficient checkout system for quick transactions</p>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </div>
+                <h3>Accounting & Reports</h3>
+                <p>Monitor sales performance and generate detailed reports (coming soon).</p>
             </div>
             
             <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Sales Tracking</h3>
-                <p>Monitor sales performance and generate detailed reports</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
-                <h3>User Management</h3>
-                <p>Role-based access control for personnel, managers, and owners</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">🔔</div>
-                <h3>Low Stock Alerts</h3>
-                <p>Automatic notifications when inventory levels are running low</p>
-            </div>
-            
-            <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h3>Modern Design</h3>
-                <p>Sleek black, white & yellow interface optimized for speed</p>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/>
+                    </svg>
+                </div>
+                <h3>Fast Checkout</h3>
+                <p>Streamlined POS system for quick transactions and accurate payments.</p>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<div class="categories-section">
-    <div class="container">
-        <h2 class="section-title">Product Categories</h2>
-        
-        <div class="categories-grid">
-            <div class="category-badge">🛢️ Engine Oil</div>
-            <div class="category-badge">❄️ Engine Coolant</div>
-            <div class="category-badge">⚙️ Gear Oil</div>
-            <div class="category-badge">🔧 Accessories</div>
-            <div class="category-badge">🏍️ Tires</div>
-            <div class="category-badge">⭕ Rims</div>
-            <div class="category-badge">⛓️ Chains</div>
-            <div class="category-badge">⚙️ Sprockets</div>
-            <div class="category-badge">🔨 Maintenance</div>
-        </div>
-    </div>
-</div>
-
-<div class="cta-section">
-    <div class="cta-content">
-        <h2>Ready to Get Started?</h2>
-        <p>Login to access your dashboard</p>
-        <a href="<?= BASE_URL ?>/login" class="cta-btn">
-            Login Now →
-        </a>
-    </div>
-</div>
+<!-- Footer included by layout -->

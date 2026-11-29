@@ -1,0 +1,7 @@
+# Deny execution of scripts in this directory
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes

@@ -1,0 +1,216 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                 REDIRECT LOOP FIX - QUICK TESTING GUIDE                     ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+ROOT CAUSE:
+  Session user_id existed but user was deleted from DB
+  → AuthController::login() didn't validate user in DB
+  → Stale session redirected to /dashboard
+  → /dashboard redirected back to /login
+  → Infinite loop
+
+FIX APPLIED:
+  ✓ Session validation: findById() checks user exists AND is_active=1
+  ✓ Safety guard: Self-redirects detected and fail with error 500
+  ✓ Enhanced logout: Both session and cookie cleared
+  ✓ Landing page validation: Also checks session validity
+
+═════════════════════════════════════════════════════════════════════════════
+
+TEST USERS AVAILABLE:
+
+  Email: owner@store.com
+  Password: owner123
+  Role: Owner (full access)
+
+  Email: manager@store.com
+  Password: manager123
+  Role: Manager
+
+  Email: personnel@store.com
+  Password: staff123
+  Role: Store Personnel
+
+═════════════════════════════════════════════════════════════════════════════
+
+QUICK TEST (5 minutes):
+
+Step 1: Clear Session
+  → Open browser DevTools (F12)
+  → Application → Cookies → Delete all cookies for localhost
+  → Or use private/incognito window
+
+Step 2: Access Dashboard (Unauthenticated)
+  → Visit: http://localhost/ENDTERM-PROJECT-SAD/public/dashboard
+  → Expected: Redirect to /login (should see form, NO loop)
+  → Check DevTools Network tab: Max 2 requests (1 redirect, 1 login form)
+
+Step 3: Valid Login
+  → Email: owner@store.com
+  → Password: owner123
+  → Click "Sign In"
+  → Expected: Redirect to /dashboard and dashboard loads
+  → Check Network: 3 requests (POST login, redirect, GET dashboard)
+
+Step 4: Refresh Dashboard
+  → Press F5 on dashboard page
+  → Expected: Page reloads WITHOUT redirect
+  → Check Network: Single GET request (no 302)
+
+Step 5: Logout
+  → Click Logout button
+  → Expected: Redirect to /login (should see form)
+  → Check DevTools Cookies: PHPSESSID should be GONE
+
+Step 6: Try Again
+  → You should now see login form
+  → Session cleared, no stale data
+
+═════════════════════════════════════════════════════════════════════════════
+
+WHAT TO LOOK FOR - PASS/FAIL:
+
+PASS ✓:
+  • No infinite redirect loops
+  • Each flow has max 1 redirect
+  • After login, dashboard loads cleanly
+  • Refresh dashboard works without redirect
+  • Logout clears session cookie
+  • Can log in again after logout
+  • No browser console errors
+  • Network tab shows reasonable request count
+
+FAIL ❌:
+  • ERR_TOO_MANY_REDIRECTS appears (indicates loop still present)
+  • Browser console errors
+  • Session cookie not clearing on logout
+  • Redirect to same page (self-redirect)
+  • PHP errors in error log
+
+═════════════════════════════════════════════════════════════════════════════
+
+VERIFICATION URLS:
+
+Landing Page:         http://localhost/ENDTERM-PROJECT-SAD/
+Landing Page (public): http://localhost/ENDTERM-PROJECT-SAD/public/
+Login Page:           http://localhost/ENDTERM-PROJECT-SAD/public/login
+Dashboard:            http://localhost/ENDTERM-PROJECT-SAD/public/dashboard
+Logout:               http://localhost/ENDTERM-PROJECT-SAD/public/logout
+
+═════════════════════════════════════════════════════════════════════════════
+
+DEBUGGING TOOLS:
+
+Browser DevTools (F12):
+  → Network tab: Check HTTP requests and redirects
+  → Console tab: Check for JavaScript errors
+  → Application → Cookies: Verify session cookie exists/deleted
+
+PHP Error Log:
+  File: C:\xampp\apache\logs\error.log
+  Look for: PHP Fatal error, PHP Warning, redirect logic errors
+
+Session Test File:
+  URL: http://localhost/ENDTERM-PROJECT-SAD/public/session-test.php
+  Shows: BASE_URL calculation, session state, redirect paths
+
+═════════════════════════════════════════════════════════════════════════════
+
+EXPECTED REDIRECT CHAINS:
+
+Chart 1: Unauthenticated → Dashboard
+  GET /dashboard (no auth)
+    ├─ requireRole() checks session
+    ├─ Session empty → redirect
+    └─ 302 Location: /login
+  
+  GET /login
+    ├─ AuthController::login() GET
+    ├─ No session → show form
+    └─ 200 OK (login form)
+
+REQUESTS: 2 (1 redirect + 1 load) ✓ GOOD
+
+Chart 2: Valid Login
+  POST /login (email + password)
+    ├─ CSRF check ✓
+    ├─ User lookup ✓
+    ├─ Password verify ✓
+    └─ 302 Location: /dashboard
+  
+  GET /dashboard
+    ├─ requireRole() checks session
+    ├─ Session valid → load
+    └─ 200 OK (dashboard)
+
+REQUESTS: 3 (1 POST + 1 redirect + 1 load) ✓ GOOD
+
+Chart 3: Stale Session
+  GET /login (with stale session)
+    ├─ Session has user_id=99 (deleted)
+    ├─ Query DB: findById(99) → NULL
+    ├─ session_destroy()
+    └─ 200 OK (login form)
+
+REQUESTS: 1 (no redirect) ✓ GOOD (stale session cleaned up)
+
+Chart 4: Logout
+  GET /logout
+    ├─ Clear $_SESSION
+    ├─ Delete session cookie
+    ├─ session_destroy()
+    └─ 302 Location: /login
+  
+  GET /login (new session)
+    ├─ No old session
+    ├─ Show form
+    └─ 200 OK (login form)
+
+REQUESTS: 2 (1 redirect + 1 load) ✓ GOOD
+
+═════════════════════════════════════════════════════════════════════════════
+
+SIGN-OFF CHECKLIST:
+
+□ No ERR_TOO_MANY_REDIRECTS errors
+□ Dashboard accessible after login
+□ Refresh dashboard works
+□ Logout clears session
+□ Can re-login after logout
+□ All 3 test users work (owner, manager, personnel)
+□ No console errors
+□ No PHP errors
+□ Each flow uses ≤2-3 HTTP requests
+□ Session cookie cleared on logout
+
+═════════════════════════════════════════════════════════════════════════════
+
+FILES CHANGED:
+
+1. app/Core/Controller.php
+   - redirect() method: Added self-redirect detection
+
+2. app/Controllers/AuthController.php
+   - login() GET: Validate session user against DB
+   - logout(): Clear session cookie
+
+3. app/Controllers/HomeController.php
+   - index(): Validate session user against DB
+
+═════════════════════════════════════════════════════════════════════════════
+
+DOCUMENTATION:
+
+For more details, see:
+  - REDIRECT_LOOP_BUG_SUMMARY.md (technical analysis)
+  - REDIRECT_LOOP_VERIFICATION.md (8 detailed test cases)
+  - REDIRECT_CHAINS_DOCUMENTED.md (HTTP flow diagrams)
+  - REDIRECT_LOOP_FIX.md (changes summary)
+
+═════════════════════════════════════════════════════════════════════════════
+
+STATUS: ✅ READY FOR TESTING
+
+Run the quick test above, then consult full verification guide if any issues.
+
+═════════════════════════════════════════════════════════════════════════════

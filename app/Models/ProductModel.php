@@ -43,6 +43,7 @@ class ProductModel
                 p.category,
                 p.description,
                 p.price,
+                p.image_path,
                 p.is_active,
                 COALESCE(i.quantity_on_hand, 0) as stock,
                 COALESCE(i.reorder_level, 10) as reorder_level
@@ -67,6 +68,7 @@ class ProductModel
                 p.category,
                 p.description,
                 p.price,
+                p.image_path,
                 p.is_active,
                 COALESCE(i.quantity_on_hand, 0) as stock,
                 COALESCE(i.reorder_level, 10) as reorder_level
@@ -87,14 +89,15 @@ class ProductModel
     public function create(array $data): int|false
     {
         $stmt = $this->db->prepare("
-            INSERT INTO products (name, category, description, price, is_active)
-            VALUES (?, ?, ?, ?, 1)
+            INSERT INTO products (name, category, description, image_path, price, is_active)
+            VALUES (?, ?, ?, ?, ?, 1)
         ");
 
         $success = $stmt->execute([
             $data['name'],
             $data['category'],
             $data['description'] ?? '',
+            $data['image_path'] ?? null,
             $data['price']
         ]);
 
@@ -102,17 +105,38 @@ class ProductModel
     }
 
     /**
+     * Update an existing product
+     */
+    public function update(int $id, array $data): bool
+    {
+        $stmt = $this->db->prepare("
+            UPDATE products 
+            SET name = ?, category = ?, description = ?, image_path = ?, price = ?
+            WHERE id = ?
+        ");
+
+        return $stmt->execute([
+            $data['name'],
+            $data['category'],
+            $data['description'] ?? '',
+            $data['image_path'] ?? null,
+            $data['price'],
+            $id
+        ]);
+    }
+
+    /**
      * Create inventory record for a product
      */
-    public function createInventory(int $productId, int $quantity): bool
+    public function createInventory(int $productId, int $quantity, int $reorderLevel = 10): bool
     {
         $stmt = $this->db->prepare("
             INSERT INTO inventory (product_id, quantity_on_hand, reorder_level)
-            VALUES (?, ?, 10)
+            VALUES (?, ?, ?)
             ON DUPLICATE KEY UPDATE quantity_on_hand = quantity_on_hand + ?
         ");
 
-        return $stmt->execute([$productId, $quantity, $quantity]);
+        return $stmt->execute([$productId, $quantity, $reorderLevel, $quantity]);
     }
 
     /**
@@ -127,6 +151,20 @@ class ProductModel
         ");
 
         return $stmt->execute([$productId, $quantity, $quantity]);
+    }
+
+    /**
+     * Update reorder level for a product
+     */
+    public function updateReorderLevel(int $productId, int $reorderLevel): bool
+    {
+        $stmt = $this->db->prepare("
+            INSERT INTO inventory (product_id, quantity_on_hand, reorder_level)
+            VALUES (?, 0, ?)
+            ON DUPLICATE KEY UPDATE reorder_level = ?
+        ");
+
+        return $stmt->execute([$productId, $reorderLevel, $reorderLevel]);
     }
 
     /**
@@ -153,6 +191,7 @@ class ProductModel
                 p.category,
                 p.description,
                 p.price,
+                p.image_path,
                 p.is_active,
                 COALESCE(i.quantity_on_hand, 0) as stock,
                 COALESCE(i.reorder_level, 10) as reorder_level
